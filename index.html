@@ -12,20 +12,24 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://suiris.co.jp/">
 <meta property="og:locale" content="ja_JP">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://suiris.co.jp/icon-512.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  /* 色はここで一括管理（ロゴができたら合わせて変える） */
+  /* 色はここで一括管理（「SUIRISロゴの使い方」2026-11-27 の指定色） */
   :root {
-    --ink: #0F2438;        /* 濃い紺：見出し・ヘッダー */
-    --accent: #1F6A86;     /* アクセント：線・ボタン */
-    --accent-dark: #17526A;
-    --text: #1E2A35;
-    --sub: #56636F;
-    --line: #DCE3E9;
-    --bg-soft: #F3F6F8;
+    --ink: #082341;        /* ロゴの紺：見出し・フッター・ボタン */
+    --accent: #1B5DAB;     /* メインの青（サファイア）：線・強調 */
+    --accent-dark: #164C8C;
+    --text: #1A2433;
+    --sub: #535F6E;
+    --line: #DCE3EE;
+    --bg-soft: #F2F5FA;    /* 背景の薄い青 */
     --white: #FFFFFF;
   }
   * { box-sizing: border-box; }
@@ -50,10 +54,10 @@
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--line);
   }
-  .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; line-height: 1.2; }
-  .brand-mark { font-size: 20px; font-weight: 700; letter-spacing: .18em; }
-  .brand-name { font-size: 11px; color: var(--sub); letter-spacing: .08em; margin-top: 2px; }
+  /* ロゴは横120px以上・周りにマーク幅の半分（約16px）以上の余白（ロゴの使い方） */
+  .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .brand { display: flex; align-items: center; }
+  .brand img { display: block; height: 44px; width: auto; }
   .nav { display: flex; gap: 28px; }
   .nav a { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
   .nav a:hover, .nav a:focus-visible { border-bottom-color: var(--accent); }
@@ -61,7 +65,7 @@
   /* ファーストビュー */
   .hero {
     background:
-      radial-gradient(circle at 85% 20%, rgba(31,106,134,.10), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(27,93,171,.10), transparent 45%),
       linear-gradient(180deg, var(--bg-soft) 0%, var(--white) 100%);
     padding: 112px 0 104px;
   }
@@ -107,6 +111,7 @@
   /* フッター */
   .site-footer { background: var(--ink); color: #C9D5DF; padding: 32px 0; font-size: 13px; }
   .site-footer .container { text-align: center; }
+  .footer-logo { display: block; height: 44px; width: auto; margin: 0 auto 16px; }
   .site-footer a { color: #FFFFFF; }
 
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -129,10 +134,8 @@
 
 <header class="site-header">
   <div class="container">
-    <!-- ロゴができたら、この brand の中を画像に差し替える -->
     <a class="brand" href="#top" aria-label="スイリス株式会社 トップへ">
-      <span class="brand-mark">SUIRIS</span>
-      <span class="brand-name">スイリス株式会社</span>
+      <img src="assets/suiris-logo-color.svg" alt="SUIRIS スイリス株式会社" width="125" height="44">
     </a>
     <nav class="nav" aria-label="ページ内メニュー">
       <a href="#company">会社概要</a>
@@ -215,6 +218,7 @@
 
 <footer class="site-footer">
   <div class="container">
+    <img class="footer-logo" src="assets/suiris-logo-white.svg" alt="SUIRIS" width="125" height="44">
     <small>&copy; 2026 スイリス株式会社</small>
   </div>
 </footer>
